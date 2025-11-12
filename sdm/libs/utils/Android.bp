@@ -2,14 +2,17 @@
 cc_library_shared {
 
     name: "libsdmutils",
-    defaults: ["qtidisplay_defaults"],
+    defaults: ["display_defaults"],
     sanitize: {
         integer_overflow: true,
     },
     vendor: true,
 
     header_libs: ["display_headers"],
-    cflags: ["-DLOG_TAG=\"SDM\""],
+    cflags: [
+        "-Wno-implicit-float-conversion",
+        "-DLOG_TAG=\"SDM\""
+    ],
     srcs: [
         "debug.cpp",
         "rect.cpp",
